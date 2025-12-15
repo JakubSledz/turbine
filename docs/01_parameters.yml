@@ -1,0 +1,65 @@
+# Single source of truth for geometry + constraints (all units in mm unless stated)
+
+project:
+  name: "BDDR-700"
+  description: "Brimmed diffuser ducted rotor wind turbine prototype"
+  units: "mm"
+
+constraints:
+  printer_volume_mm: [340, 320, 340]   # X, Y, Z
+  fastener_system: "metric"
+  duct_fastener: "M5"
+  safety: "backyard-safe guarded rotor"
+
+duct:
+  segments_count: 12
+  segment_angle_deg: 30
+
+  throat_id: 710
+  exit_id: 950
+
+  diffuser_length_total: 600
+  module_a_length: 300
+  module_b_length: 300
+  brim_length: 100
+
+  wall_thickness: 3
+
+  # Recommended but not finalized interface features
+  seam:
+    approach: "overlap_flanges_plus_alignment_keys"
+    flange_radial_width: 12
+    flange_tangential_thickness: 6
+    flange_overlap_into_shell: 1.5
+    m5_clearance_hole_dia: 5.5
+    hole_pitch_along_length: 70
+    hole_end_margin: 25
+
+  # Hoop reinforcement concept (metal strip; printed clamps later)
+  hoop_reinforcement:
+    enabled: true
+    band_width: 25
+    band_thickness: 1.5
+    channel_depth: 2
+    channel_width: 25
+
+rotor:
+  rotor_diameter: 700
+  tip_clearance_target: 2
+  blades_count: 3
+  design_tsr: 3.8
+
+drivetrain:
+  belt_profile: "HTD 5M"
+  ratio_target: 2.5
+  pulley_teeth:
+    rotor: 20
+    generator: 50
+
+materials:
+  preferred_print_materials: ["PETG", "ASA"]
+  avoid: ["PLA_outdoor"]
+
+outputs:
+  export_formats: ["STEP", "STL"]
+  output_dir: "out/"
